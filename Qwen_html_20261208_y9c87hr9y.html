@@ -1,0 +1,1173 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"/>
+<title>Sistem Nilai Sumatif Akhir Semester 2026/2027</title>
+<link rel="manifest" href="data:application/json;base64,eyJuYW1lIjoiU2lzdGVtIE5pbGFpIFN1bWF0aWYiLCJzaG9ydF9uYW1lIjoiTmlsYWkgU3VtYXRpZiIsInN0YXJ0X3VybCI6Ii4iLCJkaXNwbGF5Ijoic3RhbmRhbG9uZSIsImJhY2tncm91bmRfY29sb3IiOiIjZjNmNGY2IiwidGhlbWVfY29sb3IiOiIjMWUzYThhIn0="/>
+<meta name="theme-color" content="#1e3a8a"/>
+<meta name="apple-mobile-web-app-capable" content="yes"/>
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"/>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: 'Segoe UI', Tahoma, sans-serif;
+  background-color: #f3f4f6;
+  color: #1f2937;
+  min-height: 100vh;
+  overscroll-behavior-y: none;
+}
+.app-container {
+  display: flex;
+  width: 100%;
+  max-width: 1200px;
+  margin: 10px auto;
+  background: white;
+  border-radius: 16px;
+  box-shadow: 0 25px 50px -12px rgba(0,0,0,0.25);
+  overflow: hidden;
+  min-height: 95vh;
+}
+.sidebar {
+  width: 280px;
+  background: linear-gradient(180deg, #1e3a8a 0%, #1e40af 100%);
+  color: white;
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+}
+.sidebar h2 { font-size: 20px; font-weight: bold; margin-bottom: 4px; }
+.sidebar .subtitle { font-size: 13px; color: #bfdbfe; margin-bottom: 24px; }
+.nav-btn {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  padding: 12px 16px;
+  border: none;
+  border-radius: 8px;
+  background: transparent;
+  color: white;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  text-align: left;
+  margin-bottom: 8px;
+  transition: background 0.2s;
+}
+.nav-btn:hover { background: rgba(255,255,255,0.1); }
+.nav-btn.active { background: #1d4ed8; }
+.nav-btn .icon { margin-right: 12px; font-size: 16px; }
+.class-list {
+  margin-top: auto;
+  background: rgba(30,58,138,0.5);
+  padding: 16px;
+  border-radius: 8px;
+  border: 1px solid #1d4ed8;
+  font-size: 12px;
+}
+.class-list-title {
+  color: #bfdbfe;
+  text-transform: uppercase;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  margin-bottom: 8px;
+}
+.class-badge {
+  display: inline-block;
+  padding: 2px 8px;
+  background: rgba(255,255,255,0.2);
+  border-radius: 9999px;
+  font-size: 11px;
+  font-weight: 600;
+  margin: 2px;
+}
+.main-content {
+  flex: 1;
+  background: #f9fafb;
+  overflow-y: auto;
+  padding: 32px;
+}
+.page-title { font-size: 24px; font-weight: bold; color: #1f2937; margin-bottom: 8px; }
+.page-subtitle { font-size: 14px; color: #6b7280; margin-bottom: 24px; }
+.form-card {
+  background: white;
+  padding: 24px;
+  border-radius: 12px;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+  border: 1px solid #f3f4f6;
+}
+.form-group { margin-bottom: 20px; }
+.form-label {
+  display: block;
+  font-size: 14px;
+  font-weight: 600;
+  color: #374151;
+  margin-bottom: 4px;
+}
+.form-label .required { color: #ef4444; }
+.form-input, .form-select {
+  width: 100%;
+  padding: 8px 12px;
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+  font-size: 14px;
+  background: white;
+  transition: all 0.2s;
+  font-family: inherit;
+}
+.form-input:focus, .form-select:focus {
+  outline: none;
+  border-color: #3b82f6;
+  box-shadow: 0 0 0 3px rgba(59,130,246,0.2);
+}
+.form-input:disabled, .form-select:disabled {
+  background: #f3f4f6;
+  cursor: not-allowed;
+}
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+.section-box {
+  padding: 16px;
+  border-radius: 8px;
+  border: 1px solid;
+  margin-bottom: 16px;
+}
+.section-blue { background: #eff6ff; border-color: #dbeafe; }
+.section-green { background: #f0fdf4; border-color: #dcfce7; }
+.section-gray { background: #f9fafb; border-color: #e5e7eb; }
+.section-title {
+  font-size: 14px;
+  font-weight: 700;
+  margin-bottom: 12px;
+}
+.section-blue .section-title { color: #1e40af; }
+.section-green .section-title { color: #166534; }
+.btn {
+  padding: 8px 16px;
+  border: none;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+  font-family: inherit;
+}
+.btn-primary { background: #2563eb; color: white; }
+.btn-primary:hover { background: #1d4ed8; }
+.btn-success { background: #16a34a; color: white; }
+.btn-success:hover { background: #15803d; }
+.btn-purple { background: #9333ea; color: white; }
+.btn-purple:hover { background: #7e22ce; }
+.btn-amber { background: #fef3c7; color: #b45309; border: 1px solid #fcd34d; }
+.btn-amber:hover { background: #fde68a; }
+.btn-small { padding: 4px 12px; font-size: 12px; }
+.btn-full {
+  width: 100%;
+  padding: 12px;
+  font-size: 16px;
+  font-weight: 700;
+}
+.btn:disabled { opacity: 0.5; cursor: not-allowed; }
+.dynamic-field {
+  position: relative;
+  margin-bottom: 8px;
+}
+.delete-btn {
+  position: absolute;
+  right: 8px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 24px;
+  height: 24px;
+  background: transparent;
+  border: none;
+  color: #ef4444;
+  cursor: pointer;
+  border-radius: 4px;
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+.dynamic-field:hover .delete-btn { opacity: 1; }
+.delete-btn:hover { background: #fee2e2; }
+.kktp-locked {
+  background: #fef2f2 !important;
+  color: #b91c1c !important;
+  border: 2px solid #fca5a5 !important;
+  font-weight: bold;
+  text-align: center;
+  cursor: not-allowed;
+}
+.kktp-unlocked {
+  background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%) !important;
+  color: #92400e !important;
+  border: 2px solid #f59e0b !important;
+  font-weight: bold;
+  text-align: center;
+  cursor: text;
+  animation: pulseGlow 1.5s ease-in-out infinite;
+}
+@keyframes pulseGlow {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(245, 158, 11, 0.4); }
+  50% { box-shadow: 0 0 0 6px rgba(245, 158, 11, 0); }
+}
+.kktp-status {
+  font-size: 10px;
+  font-weight: 600;
+  text-align: center;
+  margin-top: 4px;
+}
+.kktp-status.locked { color: #dc2626; }
+.kktp-status.unlocked { color: #16a34a; }
+.grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+.grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+.text-center { text-align: center; }
+.mb-4 { margin-bottom: 16px; }
+/* Modal */
+.modal-overlay {
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: rgba(0,0,0,0.6);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  padding: 16px;
+}
+.modal-overlay.active { display: flex; }
+.modal-box {
+  background: white;
+  border-radius: 16px;
+  box-shadow: 0 25px 50px -12px rgba(0,0,0,0.25);
+  max-width: 400px;
+  width: 100%;
+  padding: 24px;
+  animation: modalIn 0.3s ease-out;
+}
+@keyframes modalIn {
+  from { transform: scale(0.9); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+.modal-title { font-size: 20px; font-weight: bold; margin-bottom: 12px; }
+.modal-message { color: #4b5563; margin-bottom: 20px; white-space: pre-line; }
+.modal-actions { display: flex; gap: 12px; }
+.modal-actions button { flex: 1; }
+.btn-cancel {
+  background: white;
+  color: #374151;
+  border: 1px solid #d1d5db;
+}
+.btn-cancel:hover { background: #f9fafb; }
+/* Toast */
+.toast-container {
+  position: fixed;
+  top: 16px;
+  right: 16px;
+  z-index: 9999;
+}
+.toast {
+  padding: 16px;
+  border-radius: 8px;
+  box-shadow: 0 10px 15px -3px rgba(0,0,0,0.1);
+  min-width: 280px;
+  max-width: 400px;
+  margin-bottom: 8px;
+  display: flex;
+  align-items: center;
+  animation: slideIn 0.3s ease-out;
+  color: white;
+  font-size: 14px;
+  font-weight: 500;
+}
+@keyframes slideIn {
+  from { transform: translateX(100%); opacity: 0; }
+  to { transform: translateX(0); opacity: 1; }
+}
+.toast.success { background: #22c55e; }
+.toast.error { background: #ef4444; }
+.toast.warning { background: #eab308; }
+.toast.info { background: #3b82f6; }
+.toast-close {
+  margin-left: 12px;
+  background: transparent;
+  border: none;
+  color: white;
+  cursor: pointer;
+  opacity: 0.8;
+  font-size: 16px;
+}
+/* Context Menu */
+.context-menu {
+  position: fixed;
+  z-index: 9999;
+  background: white;
+  border-radius: 10px;
+  box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+  border: 1px solid #e5e7eb;
+  padding: 6px;
+  min-width: 180px;
+  display: none;
+}
+.context-menu.active { display: block; }
+.context-menu button {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  padding: 8px 12px;
+  background: transparent;
+  border: none;
+  text-align: left;
+  font-size: 13px;
+  color: #374151;
+  border-radius: 6px;
+  cursor: pointer;
+  gap: 10px;
+  font-family: inherit;
+}
+.context-menu button:hover { background: #eff6ff; color: #1e40af; }
+.context-menu .divider { height: 1px; background: #e5e7eb; margin: 4px 0; }
+/* Mobile */
+.mobile-header { display: none; }
+.mobile-nav { display: none; }
+@media (max-width: 768px) {
+  .sidebar { display: none; }
+  .mobile-header {
+    display: flex;
+    flex-direction: column;
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    background: #1e40af;
+    color: white;
+    padding: 12px 16px;
+    z-index: 100;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+  }
+  .mobile-header h2 { font-size: 14px; font-weight: bold; }
+  .mobile-classes {
+    display: flex;
+    gap: 6px;
+    overflow-x: auto;
+    margin-top: 6px;
+    padding-bottom: 4px;
+  }
+  .mobile-nav {
+    display: flex;
+    position: fixed;
+    bottom: 0; left: 0; right: 0;
+    background: white;
+    border-top: 1px solid #e5e7eb;
+    box-shadow: 0 -4px 6px rgba(0,0,0,0.1);
+    z-index: 100;
+  }
+  .mobile-nav button {
+    flex: 1;
+    padding: 12px 8px;
+    background: transparent;
+    border: none;
+    color: #6b7280;
+    font-size: 11px;
+    font-weight: 600;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    font-family: inherit;
+  }
+  .mobile-nav button.active { color: #2563eb; }
+  .mobile-nav .nav-icon { font-size: 20px; }
+  .app-container {
+    flex-direction: column;
+    margin: 0;
+    border-radius: 0;
+    min-height: 100vh;
+    box-shadow: none;
+  }
+  .main-content {
+    padding: 80px 16px 90px 16px;
+  }
+  .form-row, .grid-4, .grid-3 { grid-template-columns: 1fr; }
+  .grid-2 { grid-template-columns: 1fr 1fr; }
+}
+</style>
+</head>
+<body>
+
+<!-- Mobile Header -->
+<div class="mobile-header">
+<h2>Sistem Penilaian 2026/2027</h2>
+<div class="mobile-classes" id="mobileSheetList">
+<span style="font-size:11px;color:#bfdbfe;font-style:italic">Memuat...</span>
+</div>
+</div>
+
+<!-- Mobile Bottom Nav -->
+<div class="mobile-nav">
+<button class="active" id="mob-btn-manual" onclick="switchTab('manual')" type="button">
+<span class="nav-icon">&#9998;</span>
+<span>Input Manual</span>
+</button>
+<button id="mob-btn-bulk" onclick="switchTab('bulk')" type="button">
+<span class="nav-icon">&#8679;</span>
+<span>Upload</span>
+</button>
+<button onclick="openSpreadsheetModal()" type="button">
+<span class="nav-icon">&#9783;</span>
+<span>Spreadsheet</span>
+</button>
+</div>
+
+<!-- Context Menu -->
+<div class="context-menu" id="customContextMenu">
+<button onclick="execCtxCmd('cut')" type="button">&#9986; Cut</button>
+<button onclick="execCtxCmd('copy')" type="button">&#128203; Copy</button>
+<button onclick="execCtxCmd('paste')" type="button">&#128196; Paste</button>
+<div class="divider"></div>
+<button onclick="execCtxCmd('selectAll')" type="button">&#10003; Select All</button>
+</div>
+
+<!-- Toast Container -->
+<div class="toast-container" id="toastContainer"></div>
+
+<!-- Password Modal -->
+<div class="modal-overlay" id="passwordModal">
+<div class="modal-box">
+<div style="text-align:center;margin-bottom:20px">
+<div style="width:64px;height:64px;border-radius:50%;background:linear-gradient(135deg,#fbbf24,#f97316);display:flex;align-items:center;justify-content:center;margin:0 auto 12px;font-size:32px">&#128274;</div>
+<h3 id="passwordTitle" class="modal-title" style="text-align:center">Akses Terkunci</h3>
+<p id="passwordSubtitle" style="color:#6b7280;font-size:14px">Masukkan password</p>
+</div>
+<input type="password" id="passwordInput" placeholder="Masukkan password..." class="form-input" style="text-align:center;font-size:18px;letter-spacing:4px;font-weight:600" onkeydown="if(event.key==='Enter')verifyPassword()"/>
+<p id="passwordError" style="color:#ef4444;font-size:12px;text-align:center;margin-top:8px;display:none">Password salah!</p>
+<p id="passwordHint" style="color:#9ca3af;font-size:11px;text-align:center;margin-top:12px">Password: 123</p>
+<div class="modal-actions" style="margin-top:20px">
+<button onclick="closePasswordModal()" class="btn btn-cancel" type="button">Batal</button>
+<button onclick="verifyPassword()" class="btn btn-primary" type="button">Buka Akses</button>
+</div>
+</div>
+</div>
+
+<!-- Confirm Modal -->
+<div class="modal-overlay" id="confirmModal">
+<div class="modal-box">
+<h3 id="confirmTitle" class="modal-title">Konfirmasi</h3>
+<p id="confirmMessage" class="modal-message">Apakah Anda yakin?</p>
+<div class="modal-actions">
+<button id="confirmCancel" class="btn btn-cancel" type="button">Batal</button>
+<button id="confirmOk" class="btn btn-primary" type="button">Ya, Lanjutkan</button>
+</div>
+</div>
+</div>
+
+<!-- Create Sheet Modal -->
+<div class="modal-overlay" id="createSheetModal">
+<div class="modal-box">
+<h3 class="modal-title">Buat Kelas Baru</h3>
+<p style="color:#6b7280;font-size:13px;margin-bottom:16px">Duplikasi struktur dari sheet yang ada</p>
+<div class="form-group">
+<label class="form-label">Nama Kelas Baru <span class="required">*</span></label>
+<input type="text" id="newSheetName" placeholder="Contoh: BSD11" class="form-input"/>
+</div>
+<div class="form-group">
+<label class="form-label">Template Duplikasi <span class="required">*</span></label>
+<select id="templateSheet" class="form-select">
+<option value="">-- Pilih Template --</option>
+</select>
+</div>
+<div class="modal-actions">
+<button onclick="closeCreateSheetModal()" class="btn btn-cancel" type="button">Batal</button>
+<button onclick="submitCreateSheet()" class="btn btn-purple" type="button">Buat Sheet</button>
+</div>
+</div>
+</div>
+
+<!-- Main App -->
+<div class="app-container">
+
+<!-- Desktop Sidebar -->
+<div class="sidebar">
+<h2>Sistem Penilaian</h2>
+<p class="subtitle">TAHUN PELAJARAN 2026/2027</p>
+<nav>
+<button class="nav-btn active" id="btn-manual" onclick="switchTab('manual')" type="button">
+<span class="icon">&#9998;</span> Input Manual
+</button>
+<button class="nav-btn" id="btn-bulk" onclick="switchTab('bulk')" type="button">
+<span class="icon">&#8679;</span> Upload Massal
+</button>
+<button class="nav-btn" onclick="openSpreadsheetModal()" type="button" style="margin-top:16px;border:1px solid #2563eb">
+<span class="icon">&#9783;</span> Buka Spreadsheet
+</button>
+</nav>
+<div class="class-list">
+<p class="class-list-title">Daftar Kelas Aktif</p>
+<div id="sheetList">
+<span style="color:#93c5fd;font-style:italic">Memuat...</span>
+</div>
+</div>
+</div>
+
+<!-- Main Content -->
+<div class="main-content">
+
+<!-- Tab Manual -->
+<div id="tab-manual">
+<h1 class="page-title">Form Isian Data Nilai</h1>
+<p class="page-subtitle">Pilih kelas untuk memuat nama siswa secara real-time.</p>
+<div class="form-card">
+<form id="manualForm" onsubmit="return submitForm(event)">
+<div class="form-row">
+<div class="form-group">
+<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px">
+<label class="form-label" style="margin:0">Kelas <span class="required">*</span></label>
+<div style="display:flex;gap:4px">
+<button type="button" onclick="loadKelasOptions()" class="btn btn-small" style="background:#dbeafe;color:#1e40af" title="Refresh">&#8635;</button>
+<button type="button" onclick="openCreateSheetModal()" class="btn btn-small btn-purple">+ Kelas</button>
+</div>
+</div>
+<select id="kelas" name="kelas" data-label="Kelas" required="required" class="form-select">
+<option value="">-- Pilih Kelas --</option>
+</select>
+</div>
+<div class="form-group">
+<label class="form-label">Nama Siswa <span class="required">*</span></label>
+<select id="nama" name="nama" data-label="Nama Siswa" required="required" disabled="disabled" class="form-select">
+<option value="">Pilih Kelas Dahulu</option>
+</select>
+</div>
+</div>
+<div class="form-group">
+<label class="form-label">Mata Pelajaran <span class="required">*</span></label>
+<input type="text" name="mapel" data-label="Mata Pelajaran" required="required" class="form-input"/>
+</div>
+<div class="section-box section-blue">
+<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
+<label class="section-title" style="margin:0;color:#1e40af">LINGKUP MATERI (LM) <span class="required">*</span></label>
+<button type="button" onclick="addDynamicField('lm-container')" class="btn btn-small btn-primary">+ Tambah LM</button>
+</div>
+<div id="lm-container">
+<div class="dynamic-field">
+<input type="text" name="lm_tema" data-label="LM 1" required="required" placeholder="LM 1" class="form-input" style="padding-right:40px"/>
+<button type="button" onclick="deleteDynamicField(this)" class="delete-btn" title="Hapus">&#10005;</button>
+</div>
+</div>
+</div>
+<div class="section-box section-green">
+<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
+<label class="section-title" style="margin:0;color:#166534">TUJUAN PEMBELAJARAN (TP) <span class="required">*</span></label>
+<button type="button" onclick="addDynamicField('tp-container')" class="btn btn-small btn-success">+ Tambah TP</button>
+</div>
+<div id="tp-container">
+<div class="dynamic-field">
+<input type="text" name="tp" data-label="TP 1" required="required" placeholder="TP 1" class="form-input" style="padding-right:40px"/>
+<button type="button" onclick="deleteDynamicField(this)" class="delete-btn" title="Hapus">&#10005;</button>
+</div>
+</div>
+</div>
+<div class="section-box section-gray">
+<p style="font-size:14px;font-weight:700;color:#374151;margin-bottom:12px">Input Nilai &amp; Deskripsi</p>
+<div class="grid-4 mb-4">
+<div>
+<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px">
+<label style="font-size:12px;font-weight:600;color:#4b5563">KKTP</label>
+<button type="button" id="kktpToggleBtn" onclick="openKktpPasswordModal()" class="btn btn-small btn-amber">
+<span id="kktpToggleText">Ubah</span>
+</button>
+</div>
+<input type="number" id="kktpInput" name="kktp" value="75" readonly="readonly" min="0" max="100" class="kktp-locked"/>
+<p id="kktpStatus" class="kktp-status locked">&#128274; Terkunci</p>
+</div>
+<div>
+<label style="font-size:12px;font-weight:600;color:#4b5563;display:block;margin-bottom:4px">Nilai TP1 <span class="required">*</span></label>
+<input type="number" name="tp1" data-label="Nilai TP1" min="0" max="100" required="required" class="form-input text-center"/>
+</div>
+<div>
+<label style="font-size:12px;font-weight:600;color:#4b5563;display:block;margin-bottom:4px">Nilai TP2 <span class="required">*</span></label>
+<input type="number" name="tp2" data-label="Nilai TP2" min="0" max="100" required="required" class="form-input text-center"/>
+</div>
+<div>
+<label style="font-size:12px;font-weight:600;color:#4b5563;display:block;margin-bottom:4px">Nilai TP3 <span class="required">*</span></label>
+<input type="number" name="tp3" data-label="Nilai TP3" min="0" max="100" required="required" class="form-input text-center"/>
+</div>
+</div>
+<div class="grid-3 mb-4">
+<div>
+<label style="font-size:12px;font-weight:600;color:#4b5563;display:block;margin-bottom:4px">Deskripsi TP 1 <span class="required">*</span></label>
+<select name="desc_tp1" data-label="Deskripsi TP 1" required="required" class="form-select text-center">
+<option value="1">1 (Tercapai)</option>
+<option value="0">0 (Belum)</option>
+</select>
+</div>
+<div>
+<label style="font-size:12px;font-weight:600;color:#4b5563;display:block;margin-bottom:4px">Deskripsi TP 2 <span class="required">*</span></label>
+<select name="desc_tp2" data-label="Deskripsi TP 2" required="required" class="form-select text-center">
+<option value="1">1 (Tercapai)</option>
+<option value="0">0 (Belum)</option>
+</select>
+</div>
+<div>
+<label style="font-size:12px;font-weight:600;color:#4b5563;display:block;margin-bottom:4px">Deskripsi TP 3 <span class="required">*</span></label>
+<select name="desc_tp3" data-label="Deskripsi TP 3" required="required" class="form-select text-center">
+<option value="1">1 (Tercapai)</option>
+<option value="0">0 (Belum)</option>
+</select>
+</div>
+</div>
+<div class="grid-2">
+<div>
+<label style="font-size:12px;font-weight:600;color:#4b5563;display:block;margin-bottom:4px">STS</label>
+<input type="number" name="sts" min="0" max="100" class="form-input text-center"/>
+</div>
+<div>
+<label style="font-size:12px;font-weight:600;color:#4b5563;display:block;margin-bottom:4px">SAS</label>
+<input type="number" name="sas" min="0" max="100" class="form-input text-center"/>
+</div>
+</div>
+</div>
+<button type="submit" id="submitBtn" class="btn btn-primary btn-full" style="margin-top:8px">&#128190; Simpan Data</button>
+</form>
+</div>
+</div>
+
+<!-- Tab Bulk -->
+<div id="tab-bulk" style="display:none">
+<h1 class="page-title">Upload Data Massal</h1>
+<p class="page-subtitle">Upload Excel untuk update data siswa.</p>
+<div class="form-card">
+<div class="section-box section-blue" style="display:flex;justify-content:space-between;align-items:center">
+<div>
+<h3 style="font-weight:700;color:#1e40af;margin-bottom:4px">1. Download Template</h3>
+<p style="font-size:13px;color:#2563eb">File otomatis terisi No dan Nama.</p>
+</div>
+<button onclick="downloadTemplate()" id="downloadBtn" class="btn btn-primary" type="button">&#128229; Download</button>
+</div>
+<div style="border-top:1px solid #e5e7eb;padding-top:20px;margin-top:20px">
+<h3 style="font-weight:700;color:#1f2937;margin-bottom:16px">2. Upload File</h3>
+<div class="form-row mb-4">
+<div class="form-group" style="margin:0">
+<label class="form-label">Kelas Target <span class="required">*</span></label>
+<select id="bulkKelas" class="form-select">
+<option value="">-- Pilih Kelas --</option>
+</select>
+</div>
+<div class="form-group" style="margin:0">
+<label class="form-label">File Excel/CSV <span class="required">*</span></label>
+<input type="file" id="bulkFile" accept=".csv,.xlsx,.xls" class="form-input"/>
+</div>
+</div>
+<div id="previewArea" style="display:none;margin-top:16px">
+<p style="font-size:14px;font-weight:600;color:#374151;margin-bottom:8px">Preview (<span id="rowCount">0</span> baris):</p>
+<div style="overflow-x:auto;max-height:240px;border:1px solid #e5e7eb;border-radius:8px">
+<table style="width:100%;font-size:12px;text-align:left">
+<thead style="background:#f3f4f6;position:sticky;top:0"><tr id="previewHeader"></tr></thead>
+<tbody id="previewBody" style="border-top:1px solid #e5e7eb"></tbody>
+</table>
+</div>
+</div>
+<button onclick="processBulkUpload()" id="bulkBtn" class="btn btn-success btn-full" disabled="disabled" style="margin-top:20px" type="button">
+<span id="bulkBtnText">&#128640; Proses Upload</span>
+</button>
+</div>
+</div>
+</div>
+
+</div>
+</div>
+
+</div>
+
+<script>
+var SPREADSHEET_PASSWORD = "123";
+var KKTP_PASSWORD = "12345";
+var SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzxm1-OMxcUZSB6TyeVI5LvQlTNZlnAN6gGNdFeSneyvvnOR_Aes9EMLBoS7FYO_-sT/exec";
+var uploadedData = [];
+var allSheets = [];
+var isKktpUnlocked = false;
+var pendingSheetData = null;
+var currentPasswordTarget = '';
+var activeCtxInput = null;
+
+window.onbeforeunload = function() { return "Data belum disimpan. Yakin keluar?"; };
+
+// Context Menu
+document.addEventListener('contextmenu', function(e) {
+  e.preventDefault();
+  var t = e.target;
+  var menu = document.getElementById('customContextMenu');
+  var isInput = (t.matches && t.matches('input[type="text"],input[type="number"],textarea')) && !t.readOnly;
+  if (isInput) {
+    activeCtxInput = t;
+    menu.classList.add('active');
+    var x = e.clientX, y = e.clientY;
+    if (x + 180 > window.innerWidth) x = window.innerWidth - 190;
+    if (y + 180 > window.innerHeight) y = window.innerHeight - 190;
+    menu.style.left = x + 'px';
+    menu.style.top = y + 'px';
+  } else {
+    menu.classList.remove('active');
+    activeCtxInput = null;
+    showToast('Akses diblokir', 'warning', 2000);
+  }
+});
+
+document.addEventListener('click', function(e) {
+  var menu = document.getElementById('customContextMenu');
+  if (!menu.contains(e.target)) {
+    menu.classList.remove('active');
+    activeCtxInput = null;
+  }
+});
+
+function execCtxCmd(cmd) {
+  if (!activeCtxInput) return;
+  activeCtxInput.focus();
+  try {
+    if (cmd === 'paste') {
+      if (navigator.clipboard && navigator.clipboard.readText) {
+        navigator.clipboard.readText().then(function(text) {
+          var i = activeCtxInput, s = i.selectionStart, e = i.selectionEnd, v = i.value;
+          i.value = v.substring(0, s) + text + v.substring(e);
+          i.setSelectionRange(s + text.length, s + text.length);
+          showToast('Text di-paste', 'success', 1500);
+        }).catch(function() { showToast('Gunakan Ctrl+V', 'warning', 2000); });
+      }
+    } else if (cmd === 'selectAll') {
+      activeCtxInput.select();
+    } else {
+      document.execCommand(cmd, false, null);
+      showToast(cmd === 'cut' ? 'Di-cut' : 'Di-copy', 'success', 1500);
+    }
+  } catch (err) {
+    showToast('Perintah gagal', 'error', 2000);
+  }
+  document.getElementById('customContextMenu').classList.remove('active');
+  activeCtxInput = null;
+}
+
+// Block DevTools shortcuts
+document.addEventListener('keydown', function(e) {
+  if (e.key === 'F12' || (e.ctrlKey && e.shiftKey && (e.key === 'I' || e.key === 'i' || e.key === 'J' || e.key === 'j')) || (e.ctrlKey && (e.key === 'u' || e.key === 'U'))) {
+    e.preventDefault();
+    showToast('Aksi diblokir', 'error', 2000);
+    return false;
+  }
+});
+
+// Toast
+function showToast(msg, type, dur) {
+  type = type || 'info';
+  dur = dur || 4000;
+  var c = document.getElementById('toastContainer');
+  var t = document.createElement('div');
+  t.className = 'toast ' + type;
+  t.innerHTML = '<div style="flex:1">' + msg + '</div><button onclick="this.parentElement.remove()" class="toast-close" type="button">X</button>';
+  c.appendChild(t);
+  setTimeout(function() { if (t.parentElement) t.remove(); }, dur);
+}
+
+// Confirm Modal
+function showConfirm(title, msg, onOk, onCancel) {
+  var m = document.getElementById('confirmModal');
+  document.getElementById('confirmTitle').textContent = title;
+  document.getElementById('confirmMessage').textContent = msg;
+  m.classList.add('active');
+  var ok = document.getElementById('confirmOk');
+  var cn = document.getElementById('confirmCancel');
+  function cleanup() { m.classList.remove('active'); ok.onclick = null; cn.onclick = null; }
+  ok.onclick = function() { cleanup(); if (onOk) onOk(); };
+  cn.onclick = function() { cleanup(); if (onCancel) onCancel(); };
+}
+
+// Password Modal
+function openKktpPasswordModal() {
+  if (isKktpUnlocked) { lockKktp(); return; }
+  currentPasswordTarget = 'kktp';
+  document.getElementById('passwordTitle').textContent = 'Akses Terkunci';
+  document.getElementById('passwordSubtitle').textContent = 'Password untuk ubah KKTP';
+  document.getElementById('passwordHint').textContent = 'Password: 12345';
+  document.getElementById('passwordModal').classList.add('active');
+  setTimeout(function() { document.getElementById('passwordInput').focus(); }, 100);
+}
+
+function openSpreadsheetModal() {
+  currentPasswordTarget = 'spreadsheet';
+  document.getElementById('passwordTitle').textContent = 'Akses Spreadsheet';
+  document.getElementById('passwordSubtitle').textContent = 'Password untuk buka Spreadsheet';
+  document.getElementById('passwordHint').textContent = 'Password: 123';
+  document.getElementById('passwordModal').classList.add('active');
+  setTimeout(function() { document.getElementById('passwordInput').focus(); }, 100);
+}
+
+function closePasswordModal() {
+  document.getElementById('passwordModal').classList.remove('active');
+  document.getElementById('passwordInput').value = '';
+  document.getElementById('passwordError').style.display = 'none';
+}
+
+function verifyPassword() {
+  var inp = document.getElementById('passwordInput');
+  var pwd = inp.value;
+  var ok = (currentPasswordTarget === 'kktp' && pwd === KKTP_PASSWORD) || (currentPasswordTarget === 'spreadsheet' && pwd === SPREADSHEET_PASSWORD);
+  if (ok) {
+    closePasswordModal();
+    if (currentPasswordTarget === 'kktp') {
+      unlockKktp();
+      showToast('Akses KKTP dibuka!', 'success', 3000);
+    } else {
+      window.open('https://docs.google.com/spreadsheets/d/1SfOkvGV-Ulxx-FAXvQ71Kl8BHJKXNLpd4a9SaHG6tc0/edit?usp=sharing', '_blank');
+      showToast('Membuka Spreadsheet...', 'success', 3000);
+    }
+  } else {
+    document.getElementById('passwordError').style.display = 'block';
+    inp.style.borderColor = '#ef4444';
+    showToast('Password salah!', 'error', 2000);
+  }
+}
+
+function unlockKktp() {
+  var inp = document.getElementById('kktpInput');
+  inp.readOnly = false;
+  inp.className = 'kktp-unlocked';
+  document.getElementById('kktpToggleText').textContent = 'Kunci';
+  document.getElementById('kktpStatus').innerHTML = '&#128275; Terbuka';
+  document.getElementById('kktpStatus').className = 'kktp-status unlocked';
+  isKktpUnlocked = true;
+  inp.focus();
+  inp.select();
+}
+
+function lockKktp() {
+  showConfirm('Kunci KKTP', 'Yakin kunci kembali?', function() {
+    var inp = document.getElementById('kktpInput');
+    inp.readOnly = true;
+    inp.className = 'kktp-locked';
+    document.getElementById('kktpToggleText').textContent = 'Ubah';
+    document.getElementById('kktpStatus').innerHTML = '&#128274; Terkunci';
+    document.getElementById('kktpStatus').className = 'kktp-status locked';
+    isKktpUnlocked = false;
+    showToast('KKTP dikunci', 'info', 2000);
+  });
+}
+
+// Tab Switch
+function switchTab(tab) {
+  document.getElementById('tab-manual').style.display = tab === 'manual' ? 'block' : 'none';
+  document.getElementById('tab-bulk').style.display = tab === 'bulk' ? 'block' : 'none';
+  document.getElementById('btn-manual').className = 'nav-btn' + (tab === 'manual' ? ' active' : '');
+  document.getElementById('btn-bulk').className = 'nav-btn' + (tab === 'bulk' ? ' active' : '');
+  var mbm = document.getElementById('mob-btn-manual');
+  var mbb = document.getElementById('mob-btn-bulk');
+  if (mbm) mbm.className = tab === 'manual' ? 'active' : '';
+  if (mbb) mbb.className = tab === 'bulk' ? 'active' : '';
+}
+
+// Validation
+function validateForm() {
+  var form = document.getElementById('manualForm');
+  var fields = form.querySelectorAll('[required]');
+  var ok = true, first = null, count = 0, msgs = [];
+  fields.forEach(function(f) { f.style.borderColor = ''; f.style.background = ''; });
+  fields.forEach(function(f) {
+    if (!f.value.trim()) {
+      f.style.borderColor = '#ef4444';
+      f.style.background = '#fef2f2';
+      ok = false;
+      count++;
+      if (!first) first = f;
+      msgs.push(f.getAttribute('data-label') || 'Field');
+    }
+  });
+  if (!ok) {
+    if (first) { first.scrollIntoView({ behavior: 'smooth', block: 'center' }); setTimeout(function() { first.focus(); }, 300); }
+    showToast(count + ' field kosong! (' + msgs.slice(0, 3).join(', ') + ')', 'warning', 4000);
+  }
+  return ok;
+}
+
+document.addEventListener('input', function(e) {
+  if (e.target.hasAttribute('required') && e.target.value.trim()) {
+    e.target.style.borderColor = '';
+    e.target.style.background = '';
+  }
+});
+
+// Load Classes
+function loadKelasOptions() {
+  var ks = document.getElementById('kelas');
+  var sl = document.getElementById('sheetList');
+  var ms = document.getElementById('mobileSheetList');
+  ks.innerHTML = '<option value="">Memuat...</option>';
+  sl.innerHTML = '<span style="color:#93c5fd;font-style:italic">Memuat...</span>';
+  fetch(SCRIPT_URL + '?action=getSheets')
+    .then(function(r) { return r.json(); })
+    .then(function(res) {
+      if (res.result === 'success') {
+        allSheets = res.data;
+        ks.innerHTML = '<option value="">-- Pilih Kelas --</option>';
+        document.getElementById('bulkKelas').innerHTML = '<option value="">-- Pilih Kelas --</option>';
+        document.getElementById('templateSheet').innerHTML = '<option value="">-- Pilih Template --</option>';
+        sl.innerHTML = '';
+        if (ms) ms.innerHTML = '';
+        res.data.forEach(function(s) {
+          [ks, document.getElementById('bulkKelas'), document.getElementById('templateSheet')].forEach(function(sel) {
+            var o = document.createElement('option');
+            o.value = s;
+            o.textContent = s;
+            sel.appendChild(o);
+          });
+          var b = document.createElement('span');
+          b.className = 'class-badge';
+          b.textContent = s;
+          sl.appendChild(b);
+          if (ms) {
+            var mb = document.createElement('span');
+            mb.className = 'class-badge';
+            mb.textContent = s;
+            ms.appendChild(mb);
+          }
+        });
+        showToast(res.data.length + ' kelas dimuat', 'success', 2000);
+      }
+      ks.disabled = false;
+    })
+    .catch(function() {
+      ks.innerHTML = '<option value="">Gagal</option>';
+      showToast('Gagal memuat kelas', 'error');
+    });
+}
+
+// Load Students
+document.getElementById('kelas').addEventListener('change', function() {
+  var k = this.value;
+  var ns = document.getElementById('nama');
+  if (!k) { ns.innerHTML = '<option value="">Pilih Kelas Dahulu</option>'; ns.disabled = true; return; }
+  ns.innerHTML = '<option value="">Memuat...</option>';
+  ns.disabled = true;
+  fetch(SCRIPT_URL + '?action=getStudents&kelas=' + encodeURIComponent(k))
+    .then(function(r) { return r.json(); })
+    .then(function(res) {
+      ns.innerHTML = '<option value="">-- Pilih Nama --</option>';
+      if (res.data.length === 0) {
+        ns.innerHTML += '<option disabled="disabled">Tidak ada data</option>';
+      } else {
+        res.data.forEach(function(n) {
+          var o = document.createElement('option');
+          o.value = n;
+          o.textContent = n;
+          ns.appendChild(o);
+        });
+      }
+      ns.disabled = false;
+    });
+});
+
+// Submit Form
+function submitForm(e) {
+  e.preventDefault();
+  if (!validateForm()) return false;
+  var kv = document.getElementById('kktpInput').value;
+  var form = document.getElementById('manualForm');
+  showConfirm('Konfirmasi', 'Simpan data?\n\nKKTP: ' + kv, function() {
+    var btn = document.getElementById('submitBtn');
+    btn.disabled = true;
+    var fd = new FormData(form);
+    var data = {};
+    fd.forEach(function(v, k) {
+      if (data[k]) {
+        if (!Array.isArray(data[k])) data[k] = [data[k]];
+        data[k].push(v);
+      } else data[k] = v;
+    });
+    data.lm_tema = fd.getAll('lm_tema');
+    data.tp = fd.getAll('tp');
+    fetch(SCRIPT_URL, {
+      method: 'POST',
+      mode: 'no-cors',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(data)
+    })
+    .then(function() {
+      showToast('Data disimpan!', 'success', 4000);
+      form.reset();
+      document.getElementById('kktpInput').value = '75';
+      document.getElementById('nama').disabled = true;
+      document.getElementById('nama').innerHTML = '<option value="">Pilih Kelas Dahulu</option>';
+    })
+    .catch(function() { showToast('Gagal menyimpan', 'error'); })
+    .finally(function() { btn.disabled = false; });
+  });
+  return false;
+}
+
+// Create Sheet
+function openCreateSheetModal() {
+  document.getElementById('createSheetModal').classList.add('active');
+  document.getElementById('newSheetName').focus();
+}
+
+function closeCreateSheetModal() {
+  document.getElementById('createSheetModal').classList.remove('active');
+}
+
+function submitCreateSheet() {
+  var nn = document.getElementById('newSheetName').value.trim();
+  var ts = document.getElementById('templateSheet').value;
+  if (!nn || !/^[a-zA-Z0-9_\-\s]+$/.test(nn) || nn.length > 30) { showToast('Nama tidak valid', 'warning'); return; }
+  if (!ts) { showToast('Pilih template', 'warning'); return; }
+  if (allSheets.indexOf(nn) !== -1) { showToast('Kelas sudah ada', 'error'); return; }
+  pendingSheetData = { newName: nn, templateSheet: ts };
+  closeCreateSheetModal();
+  setTimeout(function() {
+    showConfirm('Konfirmasi', 'Buat kelas "' + nn + '" dari "' + ts + '"?', function() {
+      fetch(SCRIPT_URL, {
+        method: 'POST',
+        mode: 'no-cors',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ action: 'createSheet', newSheetName: nn, sourceSheet: ts })
+      })
+      .then(function() {
+        showToast('Kelas "' + nn + '" dibuat!', 'success', 4000);
+        setTimeout(loadKelasOptions, 1000);
+      })
+      .catch(function() { showToast('Gagal', 'error'); });
+    }, function() { openCreateSheetModal(); });
+  }, 300);
+}
+
+// Dynamic Fields
+function addDynamicField(cid) {
+  var c = document.getElementById(cid);
+  var n = c.children.length + 1;
+  var isLM = cid === 'lm-container';
+  var fn = isLM ? 'lm_tema' : 'tp';
+  var lt = isLM ? 'LM' : 'TP';
+  var d = document.createElement('div');
+  d.className = 'dynamic-field';
+  d.innerHTML = '<input type="text" name="' + fn + '" data-label="' + lt + ' ' + n + '" required="required" placeholder="' + lt + ' ' + n + '" class="form-input" style="padding-right:40px"/><button type="button" onclick="deleteDynamicField(this)" class="delete-btn" title="Hapus">&#10005;</button>';
+  c.appendChild(d);
+  showToast(lt + ' ' + n + ' ditambah', 'info', 2000);
+}
+
+function deleteDynamicField(btn) {
+  var g = btn.parentElement;
+  var c = g.parentElement;
+  if (c.children.length <= 1) { showToast('Minimal 1 field', 'warning', 2000); return; }
+  showConfirm('Hapus', 'Yakin hapus field?', function() {
+    g.style.transition = 'all 0.3s';
+    g.style.opacity = '0';
+    setTimeout(function() {
+      g.remove();
+      var inputs = c.querySelectorAll('input');
+      var isLM = c.id === 'lm-container';
+      inputs.forEach(function(inp, i) {
+        var lt = isLM ? 'LM' : 'TP';
+        inp.placeholder = lt + ' ' + (i + 1);
+        inp.setAttribute('data-label', lt + ' ' + (i + 1));
+      });
+      showToast('Field dihapus', 'success', 2000);
+    }, 300);
+  });
+}
+
+// Bulk Upload
+function downloadTemplate() {
+  var k = document.getElementById('bulkKelas').value;
+  if (!k) { showToast('Pilih kelas', 'warning'); return; }
+  var btn = document.getElementById('downloadBtn');
+  btn.innerHTML = 'Memuat...';
+  btn.disabled = true;
+  fetch(SCRIPT_URL + '?action=getStudents&kelas=' + encodeURIComponent(k))
+    .then(function(r) { return r.json(); })
+    .then(function(res) {
+      var ws_data = [["No", "Nama"]];
+      if (res.result === 'success' && res.data.length > 0) {
+        res.data.forEach(function(n, i) { ws_data.push([i + 1, n]); });
+      } else {
+        ws_data.push([1, "Contoh 1"], [2, "Contoh 2"]);
+      }
+      var wb = XLSX.utils.book_new();
+      var ws = XLSX.utils.aoa_to_sheet(ws_data);
+      ws['!cols'] = [{ wch: 10 }, { wch: 40 }];
+      XLSX.utils.book_append_sheet(wb, ws, "Template");
+      XLSX.writeFile(wb, 'Template_' + k + '.xlsx');
+      btn.innerHTML = '&#128229; Download';
+      btn.disabled = false;
+      showToast('Template diunduh!', 'success', 3000);
+    })
+    .catch(function() {
+      btn.innerHTML = '&#128229; Download';
+      btn.disabled = false;
+      showToast('Gagal', 'error');
+    });
+}
+
+document.getElementById('bulkFile').addEventListener('change', function(e) {
+  var f = e.target.files[0];
+  if (!f) return;
+  var r = new FileReader();
+  r.onload = function(e) {
+    var data = new Uint8Array(e.target.result);
+    var wb = XLSX.read(data, { type: 'array' });
+    var jd = XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]], { defval: "" });
+    uploadedData = jd;
+    document.getElementById('rowCount').textContent = jd.length;
+    document.getElementById('bulkBtn').disabled = false;
+    document.getElementById('previewArea').style.display = 'block';
+    document.getElementById('previewHeader').innerHTML = '';
+    document.getElementById('previewBody').innerHTML = '';
+    if (jd.length > 0) {
+      Object.keys(jd[0]).forEach(function(k) {
+        document.getElementById('previewHeader').innerHTML += '<th style="padding:8px 12px;font-weight:600;color:#4b5563">' + k + '</th>';
+      });
+      jd.slice(0, 5).forEach(function(row) {
+        var tr = '<tr>';
+        Object.values(row).forEach(function(v) { tr += '<td style="padding:8px 12px;border-top:1px solid #e5e7eb">' + v + '</td>'; });
+        document.getElementById('previewBody').innerHTML += tr + '</tr>';
+      });
+    }
+    showToast(jd.length + ' baris dimuat', 'success', 3000);
+  };
+  r.readAsArrayBuffer(f);
+});
+
+function processBulkUpload() {
+  if (uploadedData.length === 0) return;
+  showConfirm('Upload', 'Upload ' + uploadedData.length + ' baris ke ' + document.getElementById('bulkKelas').value + '?', function() {
+    var btn = document.getElementById('bulkBtn');
+    btn.disabled = true;
+    document.getElementById('bulkBtnText').textContent = 'Mengupload...';
+    fetch(SCRIPT_URL, {
+      method: 'POST',
+      mode: 'no-cors',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        action: 'bulkUpload',
+        kelas: document.getElementById('bulkKelas').value,
+        payload: uploadedData
+      })
+    })
+    .then(function() {
+      showToast(uploadedData.length + ' data diupload!', 'success', 4000);
+      document.getElementById('bulkFile').value = '';
+      document.getElementById('previewArea').style.display = 'none';
+      document.getElementById('bulkBtn').disabled = true;
+      uploadedData = [];
+    })
+    .catch(function() { showToast('Gagal upload', 'error'); })
+    .finally(function() {
+      btn.disabled = false;
+      document.getElementById('bulkBtnText').innerHTML = '&#128640; Proses Upload';
+    });
+  });
+}
+
+// Init
+window.addEventListener('DOMContentLoaded', loadKelasOptions);
+</script>
+
+</body>
+</html>
